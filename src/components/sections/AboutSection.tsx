@@ -21,8 +21,8 @@ export function AboutSection() {
       <SectionHeader
         index="01 // PROFILE"
         japanese="人物と理念"
-        title="Engineering Beyond Conventional Boundaries"
-        subtitle="Driven by first principles, autonomous agentic systems, and resilient security engineering."
+        title="Inside the engineering lab"
+        subtitle="My work connects graph reasoning, search, and autonomous systems."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -51,8 +51,8 @@ export function AboutSection() {
             </p>
 
             <p className="text-sm md:text-base text-zinc-400 bg-white/[0.02] border-l-2 border-white/40 pl-4 py-2 italic font-mono">
-              "Craftsmanship is the ruthless elimination of noise until only clarity, speed, and
-              purpose remain."
+              &quot;Craftsmanship is the ruthless elimination of noise until only clarity, speed, and
+              purpose remain.&quot;
             </p>
           </motion.div>
 
@@ -76,7 +76,7 @@ export function AboutSection() {
           {/* Focus Areas list */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-              // Core Interests & Exploration
+              {"//"} Core Interests & Exploration
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {PERSONAL_INFO.interests.map((interest, idx) => (
@@ -97,7 +97,7 @@ export function AboutSection() {
         {/* Right Column: 4 Core Philosophies (Interactive cards) */}
         <div className="lg:col-span-5 space-y-4">
           <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
-            // Guiding Philosophies
+            {"//"} Guiding Philosophies
           </div>
 
           <div className="space-y-3.5">
@@ -118,7 +118,7 @@ export function AboutSection() {
 
                 <div className="flex items-center space-x-2 text-xs font-mono text-zinc-400 mb-2">
                   <span className="text-zinc-600 font-bold">0{idx + 1}</span>
-                  <span>//</span>
+                  <span>{"//"}</span>
                   <span className="text-zinc-200">{item.japanese}</span>
                 </div>
 

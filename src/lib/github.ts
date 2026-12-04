@@ -17,14 +17,14 @@ export async function getGitHubProfile(): Promise<GitHubProfile | null> {
     });
 
     if (!res.ok) {
-      return getFallbackProfile();
+      return null;
     }
 
     const data = await res.json();
     return data;
   } catch (error) {
     console.error("Error fetching GitHub profile:", error);
-    return getFallbackProfile();
+    return null;
   }
 }
 
@@ -48,16 +48,17 @@ export async function getGitHubRepos(): Promise<GitHubRepo[]> {
   }
 }
 
-function getFallbackProfile(): GitHubProfile {
-  return {
-    login: GITHUB_USERNAME,
-    name: "Abhinav Yadav",
-    avatar_url: `https://avatars.githubusercontent.com/u/226014955?v=4`,
-    bio: "Building in silence. AI agents, graph reasoning, search architecture & systems.",
-    public_repos: snapshot.length,
-    followers: 12,
-    following: 15,
-    html_url: `https://github.com/${GITHUB_USERNAME}`,
-    location: "Bengaluru, India",
-  };
+export async function getContributions(): Promise<{date:string;contributionCount:number}[]> {
+  if (!process.env.GITHUB_TOKEN) return [];
+  try {
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type":"application/json"},
+      body: JSON.stringify({query:'{ user(login:"abhinavhq") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }'}),
+      next:{revalidate:1800},
+    });
+    if (!res.ok) return [];
+    const payload = await res.json();
+    return payload.data?.user?.contributionsCollection?.contributionCalendar?.weeks?.flatMap((week:{contributionDays:{date:string;contributionCount:number}[]})=>week.contributionDays) ?? [];
+  } catch { return []; }
 }

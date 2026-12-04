@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { CustomCursor } from "@/components/ui/CustomCursor";
-import { AtmosphericBackground } from "@/components/ui/AtmosphericBackground";
+import { MotionConfig } from "framer-motion";
 import { IntroLoader } from "@/components/ui/IntroLoader";
 import { CommandPalette } from "./CommandPalette";
 import { EonAIFloating } from "@/components/ai/EonAIFloating";
@@ -27,12 +27,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Intro cinematic loader */}
       <IntroLoader />
 
       {/* Atmospheric canvas & particle background */}
-      <AtmosphericBackground />
+      <div aria-hidden="true" className="lab-atmosphere"/>
 
       {/* Custom desktop cursor */}
       <CustomCursor />
@@ -58,6 +58,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         onClose={() => setIsCommandOpen(false)}
         onOpenAi={() => setIsAiOpen(true)}
       />
-    </>
+    </MotionConfig>
   );
 }

@@ -45,6 +45,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (messages.length > 40 || messages.some(m => !m || !["user","assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 4000)) {
+      return NextResponse.json({error:"Invalid conversation history."},{status:400});
+    }
     const latestMessage = messages[messages.length - 1];
     if (!latestMessage?.content || typeof latestMessage.content !== "string") {
       return NextResponse.json(
@@ -288,7 +291,7 @@ function generateContextualReply(prompt: string): string {
     prompt.includes("reach") ||
     prompt.includes("email")
   ) {
-    return `### **Collaborating with Abhinav**\n\nAbhinav is open for ambitious research projects, high-impact software engineering roles, and technical collaborations.\n\n- **Location**: Bengaluru, India (Open to remote and international roles)\n- **Direct Email**: [${PERSONAL_INFO.email}](mailto:${PERSONAL_INFO.email})\n- **GitHub**: [github.com/abhinavhq](${PERSONAL_INFO.githubUrl})\n- **LinkedIn**: [${PERSONAL_INFO.linkedinUrl}](${PERSONAL_INFO.linkedinUrl})\n\nYou can also submit a direct message using the **Contact Section** on this website!`;
+    return `### **Collaborating with Abhinav**\n\nAbhinav is open for ambitious research projects, high-impact software engineering roles, and technical collaborations.\n\n- **Location**: Bengaluru, India (Open to remote and international roles)\nContact Abhinav through the portfolio contact section.\n- **GitHub**: [github.com/abhinavhq](${PERSONAL_INFO.githubUrl})\n- **LinkedIn**: [${PERSONAL_INFO.linkedinUrl}](${PERSONAL_INFO.linkedinUrl})\n\nYou can also submit a direct message using the **Contact Section** on this website!`;
   }
 
   // Default

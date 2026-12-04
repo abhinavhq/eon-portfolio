@@ -1,6 +1,6 @@
 # EON — Abhinav Yadav’s 3D portfolio
 
-EON is my portfolio for AI systems, search engines, and experiments in software engineering. The homepage opens with a rotating mint wireframe torus knot. Move your pointer over it to change the viewing angle. The sculpture stays still when reduced motion is enabled.
+EON is my portfolio for AI systems, search engines, and experiments in software engineering. The homepage opens with a rotating mint wireframe torus knot. Move your pointer to change the viewing angle, or click to pulse the mesh. Visit `/experiments` to explore five sculptures and adjust rendering, color, and motion. The sculpture stays still when reduced motion is enabled.
 
 ## Explore the work
 
@@ -24,7 +24,7 @@ Open [the local portfolio](http://localhost:3000). To test the production build,
 | To change | Edit |
 | --- | --- |
 | Biography, social links, skills, and project case studies | [Portfolio configuration](src/config/portfolio.ts) |
-| Shape, projection, color, and motion of the sculpture | [Canvas renderer](src/components/ui/Knot.tsx) |
+| Shape, projection, color, and motion of the sculpture | [Canvas renderer](src/components/ui/StudioRenderer.tsx) |
 | Repository fetching and cache behavior | [GitHub integration](src/lib/github.ts) |
 | Repository list shown during a GitHub outage | [Bundled snapshot](src/config/public-repositories.json) |
 
@@ -37,5 +37,6 @@ Set these server-side variables in `.env.local` for development or in the hostin
 | Feature | Variables |
 | --- | --- |
 | AI assistant provider | `OPENAI_API_KEY` or `GROQ_API_KEY`. Set `OPENAI_MODEL` to override the OpenAI model. |
+| Public contact address | `NEXT_PUBLIC_CONTACT_EMAIL` |
 | Contact form email delivery | `RESEND_API_KEY` and `CONTACT_NOTIFICATION_EMAIL` |
-| Authenticated GitHub profile requests | `GITHUB_TOKEN` |
+| GitHub profile and contribution calendar | `GITHUB_TOKEN` |

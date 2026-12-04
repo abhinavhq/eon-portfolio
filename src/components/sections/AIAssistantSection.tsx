@@ -58,7 +58,7 @@ export function AIAssistantSection({ onOpenModal }: AIAssistantSectionProps) {
         index="06 // NEURAL INTERFACE"
         japanese="自律知能対話"
         title="Interactive Intelligence — EON AI"
-        subtitle="Test the portfolio's context-aware AI assistant in real-time. Trained on Abhinav's technical architecture, projects, and systems philosophy."
+        subtitle="Ask about Abhinav’s projects, architecture decisions, and engineering interests."
       />
 
       <div className="rounded-3xl bg-surface-100/80 border border-white/15 p-6 md:p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden">
@@ -82,7 +82,7 @@ export function AIAssistantSection({ onOpenModal }: AIAssistantSectionProps) {
               }}
               className="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center space-x-1"
             >
-              <span>Expand Floating Drawer</span>
+              <span>Open conversation</span>
               <ArrowRight size={12} />
             </button>
           </div>

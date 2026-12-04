@@ -1,5 +1,6 @@
 "use client";
 
+import {SkillMap} from "@/components/ui/SkillMap";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -28,13 +29,14 @@ export function SkillsSection() {
         subtitle="Systems-level foundations, machine learning frameworks, and defensive security instruments."
       />
 
+      <SkillMap active={activeTab} select={setActiveTab}/>
       {/* Category Selector Tabs */}
       <div className="flex items-center flex-wrap gap-2 mb-10 pb-6 border-b border-white/[0.08]">
         {SKILL_CATEGORIES.map((cat, idx) => {
           const isActive = activeTab === idx;
           return (
             <button
-              key={cat.title}
+              key={cat.title} aria-pressed={isActive}
               onClick={() => {
                 sound.playClick();
                 setActiveTab(idx);
@@ -58,7 +60,7 @@ export function SkillsSection() {
           <div>
             <div className="flex items-center space-x-2 text-xs font-mono text-zinc-500 uppercase tracking-widest mb-1">
               <span>{SKILL_CATEGORIES[activeTab].japaneseTitle}</span>
-              <span>//</span>
+              <span>{"//"}</span>
               <span>DOMAIN ARCHITECTURE</span>
             </div>
             <h3 className="text-2xl font-display font-bold text-white">

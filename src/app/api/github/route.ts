@@ -1,18 +1,19 @@
 import { NextResponse } from "next/server";
-import { getGitHubProfile, getGitHubRepos } from "@/lib/github";
+import { getGitHubProfile, getGitHubRepos, getContributions } from "@/lib/github";
 
 export async function GET() {
   try {
-    const [profile, repos] = await Promise.all([
+    const [profile, repos, contributions] = await Promise.all([
       getGitHubProfile(),
       getGitHubRepos(),
+      getContributions(),
     ]);
 
     return NextResponse.json(
-      { profile, repos },
+      { profile, repos, contributions },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
         },
       }
     );

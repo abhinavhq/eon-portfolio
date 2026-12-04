@@ -1,5 +1,6 @@
 "use client";
 
+import {useDialogKeys} from "@/components/ui/useDialogKeys";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -39,7 +40,7 @@ export function CommandPalette({
         if (isOpen) {
           onClose();
         } else {
-          // Open
+          window.dispatchEvent(new Event("open-eon-command"));
         }
       } else if (e.key === "Escape" && isOpen) {
         onClose();
@@ -50,6 +51,7 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
+  const panel = useDialogKeys(isOpen,onClose);
   if (!isOpen) return null;
 
   const filteredProjects = FEATURED_PROJECTS.filter(
@@ -85,7 +87,7 @@ export function CommandPalette({
 
         {/* Modal Window */}
         <motion.div
-          className="relative w-full max-w-xl bg-[#0c0c14] border border-white/15 rounded-xl shadow-2xl overflow-hidden z-10"
+          ref={panel} role="dialog" aria-modal="true" aria-label="Command palette" className="relative w-full max-w-xl bg-[#0b1813] border border-white/15 rounded-xl shadow-2xl overflow-hidden z-10"
           initial={{ opacity: 0, scale: 0.95, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -10 }}
@@ -100,10 +102,10 @@ export function CommandPalette({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Type a command, project, or section... (ESC to exit)"
               className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none"
-              autoFocus
+              aria-label="Search commands and projects"
             />
             <button
-              onClick={onClose}
+              onClick={onClose} aria-label="Close commands"
               className="text-zinc-500 hover:text-white transition-colors ml-2"
             >
               <X size={16} />
@@ -122,7 +124,7 @@ export function CommandPalette({
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-colors group"
             >
               <div className="flex items-center space-x-3">
-                <Sparkles size={16} className="text-sky-400 group-hover:scale-110 transition-transform" />
+                <Sparkles size={16} className="text-emerald-300 group-hover:scale-110 transition-transform" />
                 <span>Ask EON AI Assistant</span>
               </div>
               <span className="text-[10px] font-mono text-zinc-500">AI PROMPT</span>
@@ -150,17 +152,17 @@ export function CommandPalette({
             <button
               onClick={() =>
                 handleAction(() => {
-                  navigator.clipboard.writeText(PERSONAL_INFO.email);
-                  alert(`Copied ${PERSONAL_INFO.email} to clipboard!`);
+                  window.open(PERSONAL_INFO.githubUrl, "_blank", "noopener,noreferrer");
+
                 })
               }
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
             >
               <div className="flex items-center space-x-3">
                 <Mail size={16} className="text-zinc-400" />
-                <span>Copy Abhinav's Email</span>
+                <span>Open GitHub</span>
               </div>
-              <span className="text-[10px] font-mono text-zinc-500">{PERSONAL_INFO.email}</span>
+              <span className="text-[10px] font-mono text-zinc-500">GitHub</span>
             </button>
 
             {/* Navigation links */}
@@ -169,13 +171,15 @@ export function CommandPalette({
             </div>
 
             {[
-              { name: "About Abhinav", href: "#about" },
-              { name: "Project Gallery", href: "#projects" },
-              { name: "Tech Stack & Skills", href: "#skills" },
-              { name: "Journey Timeline", href: "#journey" },
-              { name: "GitHub Activity", href: "#github" },
-              { name: "Contact Transmission", href: "#contact" },
-            ].map((nav) => (
+              { name: "Experiments & visual settings", href: "/experiments#visual-settings" },
+              { name: "Repository archive", href: "/projects" },
+              { name: "About Abhinav", href: "/#about" },
+              { name: "Project Gallery", href: "/#projects" },
+              { name: "Tech Stack & Skills", href: "/#skills" },
+              { name: "Journey Timeline", href: "/#journey" },
+              { name: "GitHub Activity", href: "/#github" },
+              { name: "Contact Transmission", href: "/#contact" },
+            ].filter(nav=>nav.name.toLowerCase().includes(query.toLowerCase())).map((nav) => (
               <button
                 key={nav.name}
                 onClick={() => handleNavigate(nav.href)}

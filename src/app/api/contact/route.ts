@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email.trim())) {
+    if (typeof email !== "string" || !emailRegex.test(email.trim())) {
       return NextResponse.json(
         { error: "Please provide a valid email address." },
         { status: 400 }
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
     // If Resend API key is present in environment, dispatch email
     if (process.env.RESEND_API_KEY && process.env.CONTACT_NOTIFICATION_EMAIL) {
       try {
-        await fetch("https://api.resend.com/emails", {
+        const response = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -73,12 +73,13 @@ export async function POST(req: NextRequest) {
             text: `Sender: ${name} (${email})\n\nMessage:\n${message}`,
           }),
         });
+        if (!response.ok) throw new Error("Delivery provider rejected request");
       } catch (err) {
-        console.warn("Resend email dispatch error:", err);
+        return NextResponse.json({error:"Delivery failed. Please try again or reach out on LinkedIn."},{status:502});
       }
     }
 
-    console.log(`[Contact Form Received] Name: ${name}, Email: ${email}, Subject: ${subject}`);
+    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_NOTIFICATION_EMAIL) return NextResponse.json({error:"Email delivery is unavailable. Please use the LinkedIn link."},{status:503});
 
     return NextResponse.json(
       {

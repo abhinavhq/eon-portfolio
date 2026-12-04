@@ -71,7 +71,7 @@ export function Footer() {
           {/* Quick Links */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-              // Index
+              {"//"} Index
             </h4>
             <ul className="space-y-2 text-xs font-mono text-zinc-400">
               <li>
@@ -125,7 +125,7 @@ export function Footer() {
           {/* Connect / Socials */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-              // Network
+              {"//"} Network
             </h4>
             <ul className="space-y-2 text-xs font-mono text-zinc-400">
               <li>
@@ -154,12 +154,12 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
+                  href={PERSONAL_INFO.email ? `mailto:${PERSONAL_INFO.email}` : "/#contact"}
                   onClick={() => sound.playClick()}
                   className="hover:text-white transition-colors flex items-center space-x-2"
                 >
                   <Mail size={14} />
-                  <span>{PERSONAL_INFO.email}</span>
+                  <span>{PERSONAL_INFO.email || "Contact form"}</span>
                 </a>
               </li>
             </ul>

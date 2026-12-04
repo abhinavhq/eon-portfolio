@@ -1,5 +1,6 @@
 "use client";
 
+import {useDialogKeys} from "@/components/ui/useDialogKeys";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -130,6 +131,7 @@ export function EonAIFloating({ isOpen, onClose }: EonAIFloatingProps) {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const panel = useDialogKeys(isOpen,onClose);
   if (!isOpen) return null;
 
   return (
@@ -146,7 +148,7 @@ export function EonAIFloating({ isOpen, onClose }: EonAIFloatingProps) {
 
         {/* AI Panel Window */}
         <motion.div
-          className="relative w-full sm:w-[480px] h-[90vh] sm:h-[650px] bg-[#0c0c14]/95 border border-white/20 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto backdrop-blur-xl"
+          ref={panel} role="dialog" aria-modal="true" aria-label="Ask EON AI" className="relative w-full sm:w-[480px] h-[90vh] sm:h-[650px] bg-[#0b1813]/95 border border-white/20 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto backdrop-blur-xl"
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 50, scale: 0.95 }}
@@ -155,7 +157,7 @@ export function EonAIFloating({ isOpen, onClose }: EonAIFloatingProps) {
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3.5 bg-black/40 border-b border-white/10">
             <div className="flex items-center space-x-2.5">
-              <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400">
+              <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-emerald-300">
                 <Sparkles size={15} />
               </div>
               <div>
@@ -183,7 +185,7 @@ export function EonAIFloating({ isOpen, onClose }: EonAIFloatingProps) {
                 <RotateCcw size={14} />
               </button>
               <button
-                onClick={onClose}
+                onClick={onClose} aria-label="Close assistant"
                 className="p-1.5 rounded hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
               >
                 <X size={16} />

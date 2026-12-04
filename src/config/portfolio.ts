@@ -11,7 +11,7 @@ export const PERSONAL_INFO = {
   timezone: "Asia/Kolkata (UTC+5:30)",
   status: "Available for ambitious collaborations & research projects",
   isAvailable: true,
-  email: "abhinav@example.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   githubUsername: "abhinavhq",
   githubUrl: "https://github.com/abhinavhq",
   linkedinUrl: "https://www.linkedin.com/in/abhinavyadav00/",

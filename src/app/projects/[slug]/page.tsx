@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { Metadata } from "next";
 
+import { ProjectPlate } from "@/components/ui/ProjectPlate";
+
 export async function generateStaticParams() {
   return FEATURED_PROJECTS.map((proj) => ({
     slug: proj.slug,
@@ -31,6 +33,7 @@ export async function generateMetadata({
     return { title: "Project Not Found | EON" };
   }
   return {
+    alternates: {canonical: `/projects/${params.slug}`},
     title: `${project.title} | Abhinav Yadav — EON`,
     description: project.description,
   };
@@ -48,13 +51,13 @@ export default function ProjectDetailPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#050508] text-white pt-32 pb-24 px-6">
+    <main className="case-page min-h-screen bg-[#050508] text-white pt-32 pb-24 px-6">
       {/* Container */}
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <Link
-            href="/#projects"
+            href="/projects"
             className="flex items-center space-x-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
           >
             <ArrowLeft size={14} />
@@ -63,11 +66,12 @@ export default function ProjectDetailPage({
 
           <div className="flex items-center space-x-2 text-xs font-mono text-zinc-500">
             <span>{project.category}</span>
-            <span>//</span>
+            <span>{"//"}</span>
             <span>{project.date}</span>
           </div>
         </div>
 
+        <ProjectPlate slug={project.slug}/>
         {/* Hero Section of Project */}
         <div className="space-y-4">
           {project.japaneseTitle && (
@@ -180,7 +184,7 @@ export default function ProjectDetailPage({
                 className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-1"
               >
                 <div className="text-[10px] font-mono text-zinc-500">
-                  NODE 0{idx + 1}
+                  Stage {idx + 1}
                 </div>
                 <div className="text-xs font-mono text-zinc-200">{item}</div>
               </div>
@@ -230,7 +234,7 @@ export default function ProjectDetailPage({
         {/* Tech Stack Chips */}
         <div className="p-6 rounded-2xl bg-surface-100/60 border border-white/10 space-y-3">
           <div className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-            // Technologies & Frameworks Utilized
+            {"//"} Technologies & Frameworks Utilized
           </div>
           <div className="flex flex-wrap gap-2">
             {project.techStack.map((tech) => (
@@ -247,7 +251,7 @@ export default function ProjectDetailPage({
         {/* Bottom CTA to return */}
         <div className="pt-6 border-t border-white/10 flex items-center justify-between">
           <Link
-            href="/#projects"
+            href="/projects"
             className="flex items-center space-x-2 text-xs font-mono text-white hover:text-zinc-300 transition-colors"
           >
             <ArrowLeft size={14} />
@@ -265,6 +269,7 @@ export default function ProjectDetailPage({
           </a>
         </div>
       </div>
+      <nav className="case-next" aria-label="Related project"><Link href={`/projects/${FEATURED_PROJECTS[(FEATURED_PROJECTS.indexOf(project)+1)%FEATURED_PROJECTS.length].slug}`}>Next case study · {FEATURED_PROJECTS[(FEATURED_PROJECTS.indexOf(project)+1)%FEATURED_PROJECTS.length].title}</Link></nav>
     </main>
   );
 }

@@ -89,7 +89,7 @@ export function ContactSection() {
       <SectionHeader
         index="07 // TRANSMISSION"
         japanese="連絡と交信"
-        title="Initiate Contact & Collaboration"
+        title="Let’s build what’s next."
         subtitle="Open for research collaborations, high-impact systems engineering roles, and innovative technical projects."
       />
 
@@ -99,7 +99,7 @@ export function ContactSection() {
           <div className="p-6 rounded-2xl bg-surface-100/80 border border-white/10 space-y-6">
             <div>
               <div className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-1">
-                // Direct Dispatch
+                {"//"} Direct Dispatch
               </div>
               <h3 className="text-xl font-display font-bold text-white">
                 Connect Directly
@@ -107,11 +107,11 @@ export function ContactSection() {
             </div>
 
             <p className="text-xs md:text-sm text-zinc-400 font-sans leading-relaxed">
-              Whether you're developing agentic AI systems, engineering robust software,
+              Whether you’re developing agentic AI systems, engineering robust software,
               or looking to discuss technical architecture, I am always keen to connect.
             </p>
 
-            {/* Email Copy Card */}
+            {PERSONAL_INFO.email && (
             <div className="p-4 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between">
               <div className="flex items-center space-x-3 truncate mr-2">
                 <Mail size={16} className="text-zinc-400 flex-shrink-0" />
@@ -138,6 +138,7 @@ export function ContactSection() {
               </button>
             </div>
 
+            )}
             {/* Location & Response Rate */}
             <div className="space-y-3 pt-2 text-xs font-mono text-zinc-400">
               <div className="flex items-center space-x-2">

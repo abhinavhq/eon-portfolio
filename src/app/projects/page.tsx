@@ -1,3 +1,4 @@
+import { ArchiveBrowser } from "@/components/sections/ArchiveBrowser";
 import { getGitHubRepos } from "@/lib/github";
 import React from "react";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { ArrowLeft, Github, ArrowRight, ExternalLink } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/projects"},
   title: "Projects Archive | Abhinav Yadav — EON",
   description:
     "Comprehensive repository and system archive: autonomous AI agents, defensive cybersecurity, reinforcement learning, and full-stack software.",
@@ -43,13 +45,7 @@ export default async function ProjectsArchivePage() {
           </p>
         </div>
 
-        <section aria-label="Public repositories" className="grid gap-px overflow-hidden rounded-2xl border border-emerald-200/20 bg-emerald-200/15 sm:grid-cols-2 lg:grid-cols-3">
-          {repos.map(repo => <a href={repo.html_url} key={repo.id} className="group bg-[#081410] p-6 hover:bg-[#102b21] focus-visible:bg-[#102b21]">
-            <span className="font-mono text-sm text-emerald-300">{repo.language || "Repository"}</span>
-            <h2 className="my-2 break-words text-xl font-semibold group-hover:underline">{repo.name}</h2>
-            {repo.description && <p className="text-base leading-relaxed text-zinc-300">{repo.description}</p>}
-          </a>)}
-        </section>
+        <ArchiveBrowser repos={repos}/>
         <h2 className="text-3xl font-semibold">Project case studies</h2>
         <div className="space-y-4">
           {FEATURED_PROJECTS.map((proj) => (
@@ -62,9 +58,9 @@ export default async function ProjectsArchivePage() {
                   <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">
                     {proj.category}
                   </span>
-                  <span>//</span>
+                  <span>{"//"}</span>
                   <span>{proj.date}</span>
-                  <span>//</span>
+                  <span>{"//"}</span>
                   <span className="text-emerald-400">{proj.status}</span>
                 </div>
 

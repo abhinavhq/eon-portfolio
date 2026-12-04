@@ -69,10 +69,10 @@ export function JourneySection() {
 
               {/* Key learnings */}
               {item.keyLearnings.length > 0 && (
-                <div className="space-y-1.5 pt-3 border-t border-white/5">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-                    // Key Takeaways & Competencies
-                  </div>
+                <details className="space-y-1.5 pt-3 border-t border-white/5">
+                  <summary className="cursor-pointer text-sm font-mono text-emerald-200">
+                    Engineering takeaways
+                  </summary>
                   {item.keyLearnings.map((learning, lIdx) => (
                     <div
                       key={lIdx}
@@ -82,7 +82,7 @@ export function JourneySection() {
                       <span>{learning}</span>
                     </div>
                   ))}
-                </div>
+                </details>
               )}
             </div>
           </motion.div>

@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import {Contributions, Day} from "./Contributions";
+import Image from "next/image";
+import snapshot from "@/config/public-repositories.json";
 import { GitHubProfile, GitHubRepo } from "@/types";
 import {
   Github,
@@ -17,8 +20,9 @@ import {
 import { sound } from "@/lib/sound";
 
 export function GitHubActivitySection() {
+  const [days,setDays]=useState<Day[]>([]);
   const [profile, setProfile] = useState<GitHubProfile | null>(null);
-  const [repos, setRepos] = useState<GitHubRepo[]>([]);
+  const [repos, setRepos] = useState<GitHubRepo[]>(snapshot);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -28,6 +32,7 @@ export function GitHubActivitySection() {
         if (res.ok) {
           const data = await res.json();
           setProfile(data.profile);
+          setDays(data.contributions || []);
           setRepos(data.repos || []);
         }
       } catch (err) {
@@ -57,8 +62,8 @@ export function GitHubActivitySection() {
       <SectionHeader
         index="05 // TELEMETRY"
         japanese="公開リポジトリ"
-        title="Live GitHub Open Source Activity"
-        subtitle="Live telemetry and repositories pulled directly from GitHub (abhinavhq)."
+        title="Open-source activity"
+        subtitle="Public repository metadata from GitHub. A saved catalog is available during outages."
       />
 
       {/* GitHub Profile Banner Card */}
@@ -68,7 +73,7 @@ export function GitHubActivitySection() {
           <div className="flex items-center space-x-4">
             <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 bg-zinc-800">
               {profile?.avatar_url ? (
-                <img
+                <Image width={64} height={64}
                   src={profile.avatar_url}
                   alt={profile.name || "Abhinav Yadav"}
                   className="w-full h-full object-cover"
@@ -106,7 +111,7 @@ export function GitHubActivitySection() {
           <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-center">
             <div className="p-2 rounded bg-black/40 border border-white/5">
               <div className="text-lg font-mono font-bold text-white">
-                {profile?.public_repos ?? 14}
+                {profile?.public_repos ?? repos.length}
               </div>
               <div className="text-[10px] font-mono text-zinc-500 uppercase">
                 Repositories
@@ -115,7 +120,7 @@ export function GitHubActivitySection() {
 
             <div className="p-2 rounded bg-black/40 border border-white/5">
               <div className="text-lg font-mono font-bold text-white">
-                {profile?.followers ?? 24}
+                {profile?.followers ?? "—"}
               </div>
               <div className="text-[10px] font-mono text-zinc-500 uppercase">
                 Followers
@@ -124,10 +129,10 @@ export function GitHubActivitySection() {
 
             <div className="p-2 rounded bg-black/40 border border-white/5">
               <div className="text-lg font-mono font-bold text-emerald-400">
-                Active
+                {repos.reduce((n,r)=>n+r.stargazers_count,0)}
               </div>
               <div className="text-[10px] font-mono text-zinc-500 uppercase">
-                Status
+                Stars
               </div>
             </div>
           </div>
@@ -149,7 +154,7 @@ export function GitHubActivitySection() {
           {/* Language Breakdown */}
           <div className="rounded-2xl bg-surface-100/80 border border-white/10 p-6">
             <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-4 flex items-center justify-between">
-              <span>// Repository Language Breakdown</span>
+              <span>{"//"} Repository Language Breakdown</span>
               <Code2 size={14} />
             </h4>
 
@@ -175,26 +180,18 @@ export function GitHubActivitySection() {
             </div>
           </div>
 
-          {/* Activity highlight note */}
-          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex items-start space-x-3 text-xs font-mono text-zinc-400">
-            <Sparkles size={16} className="text-sky-400 flex-shrink-0 mt-0.5" />
-            <p>
-              GitHub metrics update automatically via server-side cached API requests.
-              Abhinav's codebases are structured with continuous integration, unit tests, and
-              modular directory layouts.
-            </p>
-          </div>
+          <Contributions days={days}/>
         </div>
       </div>
 
       {/* Recent Repositories Grid */}
       <div className="space-y-4">
         <div className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-          // Recent Public Repositories (Auto-Discovered)
+          {"//"} Recent Public Repositories (Auto-Discovered)
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {repos.slice(0, 6).map((repo) => (
+          {[...repos].sort((a,b)=>b.updated_at.localeCompare(a.updated_at)).slice(0, 6).map((repo) => (
             <motion.a
               key={repo.id}
               href={repo.html_url}

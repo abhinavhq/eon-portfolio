@@ -4,6 +4,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { PERSONAL_INFO } from "@/config/portfolio";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/"},
   metadataBase: new URL("https://abhinav-yadav.vercel.app"),
   title: `${PERSONAL_INFO.name} — EON | Developer, AI Engineer & Builder`,
   description:
@@ -58,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="bg-[#050508] text-[#ededf0] antialiased selection:bg-white selection:text-black">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"Person",name:PERSONAL_INFO.name,sameAs:[PERSONAL_INFO.githubUrl,PERSONAL_INFO.linkedinUrl]})}}/>
         <AppShell>{children}</AppShell>
       </body>
     </html>

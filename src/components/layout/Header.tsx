@@ -62,6 +62,7 @@ export function Header({ onOpenAi, onOpenCommand }: HeaderProps) {
     { name: "About", href: "/#about", section: "about" },
     { name: "Projects", href: "/#projects", section: "projects" },
     { name: "Skills", href: "/#skills", section: "skills" },
+    { name: "Lab", href: "/experiments", section: "lab" },
     { name: "Journey", href: "/#journey", section: "journey" },
     { name: "Contact", href: "/#contact", section: "contact" },
   ];
@@ -169,7 +170,7 @@ export function Header({ onOpenAi, onOpenCommand }: HeaderProps) {
         <div className="fixed inset-0 z-30 bg-[#050508]/95 backdrop-blur-xl flex flex-col justify-between p-8 pt-24 md:hidden">
           <div className="flex flex-col space-y-6">
             <div className="text-xs font-mono text-zinc-500 uppercase tracking-widest">
-              // Navigation
+              {"//"} Navigation
             </div>
 
             {navLinks.map((link) => (

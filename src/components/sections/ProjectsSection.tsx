@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectPlate } from "@/components/ui/ProjectPlate";
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -47,7 +48,7 @@ export function ProjectsSection() {
       <SectionHeader
         index="02 // SHOWCASE"
         japanese="主要プロジェクト"
-        title="Featured Systems & Engineering Projects"
+        title="Selected engineering work"
         subtitle="A curated portfolio of autonomous agent runtimes, defensive security suites, and deep technical prototypes."
       />
 
@@ -104,7 +105,7 @@ export function ProjectsSection() {
       {filteredProjects.length === 0 && (
         <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl">
           <p className="text-sm font-mono text-zinc-500">
-            No projects matched query "{searchQuery}" under "{selectedCategory}".
+            No projects matched query &quot;{searchQuery}&quot; under &quot;{selectedCategory}&quot;.
           </p>
         </div>
       )}
@@ -131,12 +132,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       )}
 
       <div>
+        <span className="font-mono text-sm text-emerald-200">Study {String(index+1).padStart(2,"0")}</span>
+        <ProjectPlate slug={project.slug}/>
         {/* Top Meta info */}
         <div className="flex items-center space-x-2 text-[11px] font-mono mb-3">
           <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">
             {project.category}
           </span>
-          <span className="text-zinc-500">//</span>
+          <span className="text-zinc-500">{"//"}</span>
           <span className="text-zinc-400">{project.status}</span>
         </div>
 
