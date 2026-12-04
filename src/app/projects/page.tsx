@@ -1,3 +1,4 @@
+import { getGitHubRepos } from "@/lib/github";
 import React from "react";
 import Link from "next/link";
 import { FEATURED_PROJECTS } from "@/config/portfolio";
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
     "Comprehensive repository and system archive: autonomous AI agents, defensive cybersecurity, reinforcement learning, and full-stack software.",
 };
 
-export default function ProjectsArchivePage() {
+export default async function ProjectsArchivePage() {
+  const repos = await getGitHubRepos();
   return (
     <main className="min-h-screen bg-[#050508] text-white pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto space-y-12">
@@ -24,7 +26,7 @@ export default function ProjectsArchivePage() {
             <span>RETURN HOME</span>
           </Link>
           <span className="text-xs font-mono text-zinc-500">
-            SYSTEM ARCHIVE // 8 REPOSITORIES
+            {repos.length} PUBLIC REPOSITORIES
           </span>
         </div>
 
@@ -33,7 +35,7 @@ export default function ProjectsArchivePage() {
             全プロジェクトアーカイブ // COMPLETE CATALOG
           </div>
           <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-white">
-            Engineering Projects Archive
+            Project archive
           </h1>
           <p className="text-sm md:text-base text-zinc-400 font-sans mt-3 max-w-2xl">
             Complete inventory of technical systems, autonomous runtimes, and
@@ -41,7 +43,14 @@ export default function ProjectsArchivePage() {
           </p>
         </div>
 
-        {/* Project Table / Detailed Rows */}
+        <section aria-label="Public repositories" className="grid gap-px overflow-hidden rounded-2xl border border-emerald-200/20 bg-emerald-200/15 sm:grid-cols-2 lg:grid-cols-3">
+          {repos.map(repo => <a href={repo.html_url} key={repo.id} className="group bg-[#081410] p-6 hover:bg-[#102b21] focus-visible:bg-[#102b21]">
+            <span className="font-mono text-sm text-emerald-300">{repo.language || "Repository"}</span>
+            <h2 className="my-2 break-words text-xl font-semibold group-hover:underline">{repo.name}</h2>
+            {repo.description && <p className="text-base leading-relaxed text-zinc-300">{repo.description}</p>}
+          </a>)}
+        </section>
+        <h2 className="text-3xl font-semibold">Project case studies</h2>
         <div className="space-y-4">
           {FEATURED_PROJECTS.map((proj) => (
             <div
